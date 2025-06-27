@@ -25,6 +25,7 @@ public class StudentController {
     @Autowired
     private StudentService studentService;
 
+    //controller method for student creation
     @PostMapping
     public ResponseEntity<StudentResponseDto> postStudent(@Valid @RequestBody CreateStudentRequest request){
         Student savedStudent=studentService.createStudent(request.getName());
@@ -32,6 +33,7 @@ public class StudentController {
         return new ResponseEntity<>(response,HttpStatus.CREATED);
     }
 
+    //controller method for fetch all students
     @GetMapping
     public ResponseEntity<List<StudentResponseDto>> findAllStudents(){
         List<Student> savedStudents=studentService.getAllStudent();
@@ -41,7 +43,8 @@ public class StudentController {
         return ResponseEntity.ok(responses);
 
     }
-    
+
+    //controller method for finding student by id
     @GetMapping("/{id}")
     public ResponseEntity<StudentResponseDto> findStudentById(@PathVariable("id") Long id){
         Student student=studentService.getStudentById(id);
@@ -49,6 +52,7 @@ public class StudentController {
         return ResponseEntity.ok(response);
     }
 
+    //controller method for enrolling in subject
     @PostMapping("/{studentId}/subjects/{subjectId}")
     public ResponseEntity<StudentResponseDto> enrollInSubject(@PathVariable("studentId") Long studentId,@PathVariable("subjectId") Long subjectId){
         Student student=studentService.enrollSubject(studentId, subjectId);
@@ -56,6 +60,7 @@ public class StudentController {
         return ResponseEntity.ok(response);
     }
 
+    //controller method for enrolling in exam
     @PostMapping("/{studentId}/exams/{examId}")
     public ResponseEntity<StudentResponseDto> enrollInExam(@PathVariable("studentId") Long studentId,@PathVariable("examId") Long examId){
         Student student=studentService.registerExam(studentId, examId);

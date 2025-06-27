@@ -17,6 +17,7 @@ public class EsterEggController {
     @Autowired
     private EasterEggService easterEggService;
 
+    //controller method for easteregg feature
     @GetMapping("/hidden-feature/{number}")
     public ResponseEntity<Map<String,String>> getNumberFact(@PathVariable int number){
         String fact=easterEggService.getNumberFact(number);

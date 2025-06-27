@@ -24,6 +24,7 @@ public class ExamController {
     @Autowired
     private ExamService examService;
 
+    //controller method for creating exam
     @PostMapping("/subjects/{subjectId}")
     public ResponseEntity<ExamResponseDto> createExam(@PathVariable Long subjectId){
         Exam exam=examService.createExam(subjectId);
@@ -31,6 +32,7 @@ public class ExamController {
         return new ResponseEntity<>(response,HttpStatus.CREATED);
     }
 
+    //controller method for get exam by exam id
     @GetMapping("/{id}")
     public ResponseEntity<ExamResponseDto> getExamById(@PathVariable Long id){
         Exam exam=examService.findExamById(id);
@@ -38,6 +40,7 @@ public class ExamController {
         return ResponseEntity.ok(response);
     }
 
+    //controller method for get all exam list
     @GetMapping
     public ResponseEntity<List<ExamResponseDto>> getAllExam(){
         List<Exam> exams=examService.findAllExams();

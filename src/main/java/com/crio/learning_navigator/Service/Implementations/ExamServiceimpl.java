@@ -1,7 +1,6 @@
 package com.crio.learning_navigator.Service.Implementations;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import com.crio.learning_navigator.Entity.Exam;
 import com.crio.learning_navigator.Entity.Subject;
@@ -21,16 +20,21 @@ public class ExamServiceimpl implements ExamService {
     @Autowired
     private SubjectRepository subjectRepository;
 
+    //service method for creating exam
     @Override
     public Exam createExam(Long subjectId) {
         // TODO Auto-generated method stub
+        //fetching the subject of what exam will be created
         Subject subject=subjectRepository.findById(subjectId).orElseThrow(()->new RuntimeException("Subject with id: "+subjectId+ " not found"));
+        //creating exam and setting the values
         Exam exam=new Exam();
         exam.setSubject(subject);
         exam.setStudents(new ArrayList<>());
+        //save the exam
         return examRepository.save(exam);
     }
 
+    //service method to get exam by examid
     @Override
     public Exam findExamById(Long examId) {
         // TODO Auto-generated method stub
@@ -38,6 +42,7 @@ public class ExamServiceimpl implements ExamService {
         return exam;
     }
 
+    //service method to fetch all exams
     @Override
     public List<Exam> findAllExams() {
         // TODO Auto-generated method stub

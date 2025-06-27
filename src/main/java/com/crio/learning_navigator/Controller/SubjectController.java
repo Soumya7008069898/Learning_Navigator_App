@@ -24,6 +24,7 @@ public class SubjectController {
     @Autowired
     private SubjectService subjectService;
 
+    //controller method for creating subject
     @PostMapping
     public ResponseEntity<SubjectResponseDto> createSubject(@Valid @RequestBody CreateSubjectRequest request){
         Subject subject=subjectService.createSubject(request.getName());
@@ -31,6 +32,7 @@ public class SubjectController {
         return new ResponseEntity<>(response,HttpStatus.CREATED);
     }
 
+    //controller method for get subject by subject id
     @GetMapping("/{id}")
     public ResponseEntity<SubjectResponseDto> getSubjectById(@PathVariable Long id){
         Subject subject=subjectService.findBySubjectId(id);
@@ -38,6 +40,7 @@ public class SubjectController {
         return ResponseEntity.ok(response);
     }
 
+    //controller method for getting all subject list
     @GetMapping
     public ResponseEntity<List<SubjectResponseDto>> getAllSubjects(){
         List<Subject> subjects=subjectService.findAllSubject();

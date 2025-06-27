@@ -7,6 +7,7 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class EasterEggServiceImpl implements EasterEggService {
 
+    //easter egg feature implementation
     @Override
     public String getNumberFact(int number) {
         // TODO Auto-generated method stub
