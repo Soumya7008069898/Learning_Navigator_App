@@ -34,7 +34,7 @@ public class SubjectControllerTest {
 
     @Test
     public void testCreateSubject_Success() throws Exception {
-        // Arrange
+        // create mock
         CreateSubjectRequest request = new CreateSubjectRequest();
         request.setName("DSA");
 
@@ -42,9 +42,10 @@ public class SubjectControllerTest {
         subject.setSubjectId(1L);
         subject.setSubjectName("DSA");
 
+        //mocking invocation
         Mockito.when(subjectService.createSubject(Mockito.anyString())).thenReturn(subject);
 
-        // Act & Assert
+        //  Assertions
         mockMvc.perform(post("/subjects")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(request)))
@@ -55,11 +56,11 @@ public class SubjectControllerTest {
 
     @Test
     public void testCreateSubject_BlankName_ShouldReturn400() throws Exception {
-        // Arrange
+        // set new instance
         CreateSubjectRequest request = new CreateSubjectRequest();
         request.setName("");  // Blank name
 
-        // Act & Assert
+        // Assertions
         mockMvc.perform(post("/subjects")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(request)))

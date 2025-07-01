@@ -1,8 +1,8 @@
-# 📚 Learning Management System – Exam Enrollment API
+# Learning Management System – Exam Enrollment API
 
 A **Spring Boot** based RESTful API that manages students, subjects, and exams for a **Learning Management System (LMS)** with **MySQL** as the database. The service supports enrollment in subjects and registration for exams, along with a fun **Easter Egg feature** that integrates with the Numbers API.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 * **Java 17+**
 * **Spring Boot**
@@ -12,7 +12,7 @@ A **Spring Boot** based RESTful API that manages students, subjects, and exams f
 * **Mockito, JUnit 5**
 * **Postman (for API testing)**
 
-## 🚀 How to Run
+## How to Run
 
 1. Ensure MySQL is running and a database is created.
 2. Set up your `application.properties`:
@@ -30,10 +30,9 @@ A **Spring Boot** based RESTful API that manages students, subjects, and exams f
 
    http://localhost:8081/
 
+## API Endpoints
 
-## 🧪 API Endpoints
-
-### 📘 Student APIs
+### Student APIs
 
 | Method | Endpoint                                         | Description                    |
 | ------ | ------------------------------------------------ | ------------------------------ |
@@ -43,7 +42,7 @@ A **Spring Boot** based RESTful API that manages students, subjects, and exams f
 | POST   | `/students/{student_id}/subjects/{subject_id}` | Enroll a student in a subject  |
 | POST   | `/students/{student_id}/exams/{exam_id}`       | Register a student for an exam |
 
-### 📗 Subject APIs
+### Subject APIs
 
 | Method | Endpoint                   | Description          |
 | ------ | -------------------------- | -------------------- |
@@ -51,7 +50,7 @@ A **Spring Boot** based RESTful API that manages students, subjects, and exams f
 | GET    | `/subjects`              | Get all subjects     |
 | GET    | `/subjects/{subject_id}` | Get subject by ID    |
 
-### 📙 Exam APIs
+### Exam APIs
 
 | Method | Endpoint                        | Description                  |
 | ------ | ------------------------------- | ---------------------------- |
@@ -59,22 +58,19 @@ A **Spring Boot** based RESTful API that manages students, subjects, and exams f
 | GET    | `/exams`                      | Get all exams                |
 | GET    | `/exams/{exam_id}`            | Get exam by ID               |
 
-### 🥚 Easter Egg API
+### Easter Egg API
 
 | Method | Endpoint                                | Description                            |
 | ------ | --------------------------------------- | -------------------------------------- |
 | GET    | `/easter-egg/hidden-feature/{number}` | Get a number fact from the Numbers API |
 
-
-
-## 🧠 Validation & Error Handling
+## Validation & Error Handling
 
 * 404 not found : For non-existent student, subject, or exam
 * 400 Bad Request : For invalid input or constraints
 * 409 Conflict : for duplicate data if detected.
 
-
-## 🧪 Testing
+## Testing
 
 Unit and integration tests are included using JUnit 5, Mockito, and MockMvc.
 
@@ -90,8 +86,7 @@ To run tests:
 * SubjectControllerTest
 * StudentControllerTest
 
-
-### 📁 Project Directory Structure
+### Project Directory Structure
 
 src/
 ├── main/
@@ -116,7 +111,7 @@ src/
 │   │       ├── SubjectControllerTest.java
 │   │       └── LearningNavigatorApplicationTest.java
 
-##### Author: 
+##### Author:
 
 name: Soumya Prakash Sahoo
 

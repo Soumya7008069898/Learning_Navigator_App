@@ -41,20 +41,23 @@ public class StudentControllerTest {
     @BeforeEach
     void setup() {
         mockMvc = MockMvcBuilders.standaloneSetup(studentController)
-                  .setControllerAdvice(new GlobalExceptionHandler()) // if you use one
+                  .setControllerAdvice(new GlobalExceptionHandler()) 
                   .build();
     }
 
     @Test
     void testGetAllStudents_returnsStudentList() throws Exception {
+        //setting up the student data
         Student student = new Student();
         student.setStudentId(1L);
         student.setStudentName("Akash");
         student.setSubjects(List.of());
         student.setExams(List.of());
 
+        //invocation and return
         when(studentService.getAllStudent()).thenReturn(List.of(student));
 
+        //assertions
         mockMvc.perform(get("/students"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$[0].id").value(1))
@@ -65,9 +68,11 @@ public class StudentControllerTest {
     void testGetStudentById_notFound() throws Exception {
         Long id = 42L;
 
+        //invocation and return
         when(studentService.getStudentById(id))
             .thenThrow(new ResourceNotFoundException("Student not found"));
 
+        //assertions
         mockMvc.perform(get("/students/" + id))
             .andExpect(status().isNotFound())
             .andExpect(jsonPath("$.error").value("Student not found"));
@@ -77,17 +82,19 @@ public class StudentControllerTest {
     void testEnrollStudentToSubject_success() throws Exception {
         Long studentId = 1L;
         Long subjectId = 2L;
-
+        //seting up the student data
         Student updatedStudent = new Student();
         updatedStudent.setStudentId(studentId);
         updatedStudent.setStudentName("Akash");
-        updatedStudent.setSubjects(List.of()); // Simplified for test
+        updatedStudent.setSubjects(List.of()); 
         updatedStudent.setExams(List.of());
-
+        
+        //invocation and return
         when(studentService.enrollSubject(studentId, subjectId)).thenReturn(updatedStudent);
-
+        //mapper logic
         StudentResponseDto responseDto = StudentMapper.convertToDto(updatedStudent);
 
+        //assertions
         mockMvc.perform(post("/students/{studentId}/subjects/{subjectId}", studentId, subjectId))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.id").value(studentId))
